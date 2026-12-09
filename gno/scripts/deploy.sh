@@ -22,6 +22,7 @@
 #   TASTER_GAS        gas wanted per package        (default 80000000)
 #   TASTER_DEPOSIT    max storage deposit           (default 30000000ugnot)
 #   TASTER_PREPARE=1  only write the rewritten packages and print their paths
+#   GNOKEY            gnokey binary  (default: gnokey on PATH, else ~/go/bin/gnokey)
 set -euo pipefail
 
 ADDR=${1:?usage: deploy.sh <g1-address> [package ...]}
@@ -35,6 +36,7 @@ GAS=${TASTER_GAS:-80000000}
 DEPOSIT=${TASTER_DEPOSIT:-30000000ugnot}
 FEE="$(( (GAS + 999) / 1000 ))ugnot" # minimum price: 1 ugnot per 1,000 gas
 STAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+GNOKEY=${GNOKEY:-$(command -v gnokey || echo "$HOME/go/bin/gnokey")}
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT=$(mktemp -d "${TMPDIR:-/tmp}/taster-deploy.XXXXXX")
@@ -68,6 +70,20 @@ prepare() { # copy one package, rewrite its namespace, stamp it
   echo "$dst"
 }
 
+key_addr() { # the address of key $1, from `gnokey list` (public data only)
+  "$GNOKEY" list | sed -nE "s/^[0-9]+\. $1 \([a-z]+\) - addr: (g1[0-9a-z]{38}).*/\1/p"
+}
+
+if [[ ${TASTER_PREPARE:-0} != 1 ]]; then
+  # A namespace only takes packages from its own address: stop before any
+  # password prompt if the key would sign for a different one.
+  signer=$(key_addr "$KEY")
+  [[ $signer == "$ADDR" ]] || {
+    echo "key $KEY is ${signer:-not in gnokey list}; it cannot deploy under $ADDR" >&2
+    exit 2
+  }
+fi
+
 for rel in "${PKGS[@]}"; do
   path=$(pkgpath "$rel")
   dir=$(prepare "$rel")
@@ -80,7 +96,7 @@ for rel in "${PKGS[@]}"; do
     continue
   fi
   echo "deploy    $path"
-  gnokey maketx addpkg \
+  "$GNOKEY" maketx addpkg \
     -pkgpath "$path" -pkgdir "$dir" \
     -gas-wanted "$GAS" -gas-fee "$FEE" -max-deposit "$DEPOSIT" \
     -broadcast -chainid "$CHAINID" -remote "$REMOTE" \
