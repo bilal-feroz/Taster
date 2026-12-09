@@ -1,0 +1,23 @@
+{
+ "remote": "https://rpc.onyx.testnets.gno.land:443",
+ "chainId": "onyx-1",
+ "recordedAt": "2026-12-09T11:37:49.679Z",
+ "entries": [
+  {
+   "path": "auth/gasprice",
+   "data": "",
+   "data_b64": "",
+   "error": null,
+   "log": "",
+   "result_b64": "ewogICJnYXMiOiAiMTAwMCIsCiAgInByaWNlIjogIjF1Z25vdCIKfQ=="
+  },
+  {
+   "path": ".app/simulate",
+   "data": "<133-byte tx>",
+   "data_b64": "Cm0KDS9iYW5rLk1zZ1NlbmQSXAooZzE1eGs3cDJ1M3E2ZXBqcTVrZnlldzJsa3U1ZXBha2ZuYXQ3Zmo0MBIoZzFtYW5mcmVkNDdremR1ZWM5MjB6ODh3ZnI2NHlsa3NtZGNlZGxmNRoGMXVnbm90EhIIgISvXxILMTAwMDAwdWdub3QaAA==",
+   "error": null,
+   "log": "",
+   "result_b64": "CpgBGnMKEy9iYW5rLlRyYW5zZmVyRXZlbnQSXAooZzE1eGs3cDJ1M3E2ZXBqcTVrZnlldzJsa3U1ZXBha2ZuYXQ3Zmo0MBIoZzFtYW5mcmVkNDdremR1ZWM5MjB6ODh3ZnI2NHlsa3NtZGNlZGxmNRoGMXVnbm90IiFtc2c6MCxzdWNjZXNzOnRydWUsbG9nOixldmVudHM6W10QgISvXxiO+HE="
+  }
+ ]
+}
