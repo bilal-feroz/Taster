@@ -97,6 +97,17 @@ curl -s "https://rpc.onyx.testnets.gno.land:443/abci_query?path=%22vm/qeval%22&d
 `Pour` as the demo caller, the allowance drops and the dry run fails on
 `insufficient allowance`; rerun `gno/scripts/demo-setup.sh` to restore it.
 
-## Not verifiable yet
+## The hosted app
 
-- The web app is not deployed.
+The web app runs on Vercel at https://taster-five.vercel.app and streams the
+same findings from `/api/taste` (input as base64url):
+
+```sh
+IN=$(printf %s 'gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/specimens/sleight.Pour()' | base64 -w0 | tr '+/' '-_' | tr -d '=')
+curl -s "https://taster-five.vercel.app/api/taste?in=$IN&as=g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k" | tail -1
+```
+
+The last line is the verdict: `Don't sign`. Vercel settings: root directory
+`web`, install `cd .. && npm ci`, build `cd .. && npm run build --workspace
+engine && npm run build --workspace web`, Node 22; `.vercelignore` limits the
+upload to the workspaces.
