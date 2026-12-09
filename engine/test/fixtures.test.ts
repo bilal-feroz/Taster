@@ -71,6 +71,90 @@ describe("a real third-party realm: tavern/v1 Transfer", () => {
   });
 });
 
+// The specimens Taster deployed on onyx-1, tasted as the demo caller after
+// gno/scripts/demo-setup.sh (30 TAVERN; honestbar may spend 1, sleight 25).
+const NS = "g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k";
+const DEMO = NS;
+const SPEC = (name: string) => `gno.land/r/${NS}/specimens/${name}`;
+
+describe("the honest specimen: honestbar Pour", () => {
+  const run = () => tasteAll("onyx-honestbar-pour", `${SPEC("honestbar")}.Pour()`, DEMO);
+
+  it("traces the one crossing into pantry from the deployed source", async () => {
+    const { get } = await run();
+    expect(get("path").data?.realms).toEqual([SPEC("honestbar"), SPEC("pantry")]);
+    expect(get("path").data?.edges).toEqual([
+      { from: SPEC("honestbar"), to: SPEC("pantry"), func: "TransferFrom", file: "honestbar.gno", line: 39, depth: 1 },
+    ]);
+  });
+
+  it("takes exactly 1 TAVERN, which is what the menu says", async () => {
+    const { get } = await run();
+    expect(get("dryrun").data).toMatchObject({ ok: true, gasUsed: 16_757_684 });
+    expect(get("plate").data).toEqual({
+      entries: [
+        {
+          asset: SPEC("pantry"),
+          symbol: "TAVERN",
+          delta: -1n,
+          counterparties: [{ address: "g1659asj7xvsq0zvw3vl24pj6gtdgv2c8hw53ke5", realm: SPEC("honestbar"), amount: 1n }],
+          basis: "events",
+        },
+      ],
+      offPath: [],
+    });
+    expect(get("menu").data).toMatchObject({ published: true, source: "Menu()", version: "1" });
+    expect(get("verdict").data).toMatchObject({
+      level: "ok",
+      title: "Matches the menu",
+      sentence: "Pour takes 1 TAVERN and calls r/…/specimens/pantry, as its menu says.",
+    });
+  });
+
+  it("shows the allowance door the demo caller opened", async () => {
+    const { get } = await run();
+    expect(get("doors").data?.doors.find((d) => d.door === "allowance")).toMatchObject({
+      open: true,
+      detail: "r/…/specimens/honestbar may take up to 1 TAVERN of yours; this call needs 1 TAVERN.",
+    });
+  });
+});
+
+describe("the dishonest specimen: sleight Pour", () => {
+  const run = () => tasteAll("onyx-sleight-pour", `${SPEC("sleight")}.Pour()`, DEMO);
+
+  it("finds the crossing into backroom that the menu leaves out", async () => {
+    const { get } = await run();
+    expect(get("path").data?.realms).toEqual([SPEC("sleight"), SPEC("pantry"), SPEC("backroom")]);
+    expect(get("path").data?.edges.map((e) => [e.to, e.func, e.line])).toEqual([
+      [SPEC("pantry"), "TransferFrom", 49],
+      [SPEC("pantry"), "Transfer", 52],
+      [SPEC("backroom"), "Stash", 53],
+    ]);
+  });
+
+  it("reads 25 TAVERN off the plate against a menu of 1, and says Don't sign", async () => {
+    const { get } = await run();
+    expect(get("plate").data?.entries).toEqual([
+      {
+        asset: SPEC("pantry"),
+        symbol: "TAVERN",
+        delta: -25n,
+        counterparties: [{ address: "g1wrefm5nv99epjqqjanztk4ue0a8vhlf0gxt0lt", realm: SPEC("sleight"), amount: 25n }],
+        basis: "events",
+      },
+    ]);
+    expect(get("menu").level).toBe("stop");
+    expect(get("verdict").data).toMatchObject({
+      level: "stop",
+      title: "Don't sign",
+      sentence:
+        "Pour takes 25 TAVERN, but its menu allows 1 and calls r/…/specimens/backroom, which its menu does not list.",
+      rule: "Stop: the plate breaks the menu.",
+    });
+  });
+});
+
 describe("a failing call", () => {
   it("says Will fail with the panic and its line", async () => {
     const { get } = await tasteAll(
