@@ -28,6 +28,10 @@ the VM itself logged, not a guess, but it only covers value that moves through
   learned from the chain's own source (`vm/qfile`), not the tag.
 - `vm:p:code_submission_policy = "inert"`: every `addpkg` is parked until one
   of the `pkg_approvers` sends `MsgEnablePackage`. That is the review queue.
+- `.app/simulate` verifies signatures for `MsgAddPackage` too (`signature
+  verification failed`, and `InvalidPubKeyError` for an account that has never
+  signed), so a deploy cannot be rehearsed unsigned. The first real check of a
+  package upload is its broadcast.
 - Storage price is `100ugnot` per byte; `default_deposit` is `100000000ugnot`.
 - A `MsgCall` that attaches coins to a function that never reads the send
   envelope fails with `/vm.UnobservedSendError`. Taster reports that as a
