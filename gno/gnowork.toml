@@ -1,0 +1,1 @@
+# Gno workspace: links the packages under gno/ so they can import each other.
