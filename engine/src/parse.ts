@@ -176,10 +176,10 @@ export const isRealmPath = (p: string | undefined): p is string => !!p && /^gno\
 
 /** Margin tags for each interesting line of a function. */
 export function tagLines(fn: FuncDecl, shortName: (path: string) => string = importName): TaggedLine[] {
-  const byLine = new Map<number, { tags: Set<LineTag>; notes: string[] }>();
+  const byLine = new Map<number, { tags: Set<LineTag>; notes: string[]; realms: Set<string> }>();
   const at = (line: number) => {
     let e = byLine.get(line);
-    if (!e) byLine.set(line, (e = { tags: new Set(), notes: [] }));
+    if (!e) byLine.set(line, (e = { tags: new Set(), notes: [], realms: new Set() }));
     return e;
   };
   for (const c of fn.calls) {
@@ -194,6 +194,7 @@ export function tagLines(fn: FuncDecl, shortName: (path: string) => string = imp
       const e = at(c.line);
       e.tags.add("crosses realm");
       e.notes.push(`crosses into ${shortName(c.importPath)}`);
+      e.realms.add(c.importPath);
     }
   }
   for (const w of fn.writes) {
@@ -203,5 +204,5 @@ export function tagLines(fn: FuncDecl, shortName: (path: string) => string = imp
   }
   return [...byLine.entries()]
     .sort(([a], [b]) => a - b)
-    .map(([line, e]) => ({ line, tags: [...e.tags], note: [...new Set(e.notes)].join("; ") }));
+    .map(([line, e]) => ({ line, tags: [...e.tags], note: [...new Set(e.notes)].join("; "), realms: [...e.realms] }));
 }

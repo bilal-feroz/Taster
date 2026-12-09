@@ -49,6 +49,8 @@ export interface TaggedLine {
   tags: LineTag[];
   /** Short margin note, e.g. "crosses into backroom". */
   note: string;
+  /** Realms this line calls into; the UI links them to plate entries. */
+  realms: string[];
 }
 
 export interface SourceData {
