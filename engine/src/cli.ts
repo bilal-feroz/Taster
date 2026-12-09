@@ -12,7 +12,7 @@ const USAGE = `usage: taster taste <input> [options]
   --send 1000ugnot      coins to attach when the input names none
   --rpc URL             RPC endpoint (default ${ONYX.remote})
   --chain-id ID         chain id (default ${ONYX.chainId})
-  --tastingroom PATH    Tasting Room realm, for menus listed there
+  --tastingroom PATH    Tasting Room realm, for menus listed there (default on onyx-1: Taster's own)
   --json                print one JSON finding per line
   --proof               print the curl behind each finding
   --record FILE         save every RPC answer as a fixture file
@@ -38,7 +38,8 @@ async function main() {
     process.stdout.write(USAGE);
     process.exit(flags.help ? 0 : 2);
   }
-  const live = httpRpc(String(flags.rpc ?? ONYX.remote), String(flags["chain-id"] ?? ONYX.chainId));
+  const chainId = String(flags["chain-id"] ?? ONYX.chainId);
+  const live = httpRpc(String(flags.rpc ?? ONYX.remote), chainId);
   const recorder = flags.record ? recordingRpc(live) : undefined;
   const rpc = recorder ?? live;
   const str = (k: string) => (typeof flags[k] === "string" ? (flags[k] as string) : undefined);
@@ -47,7 +48,7 @@ async function main() {
   for await (const f of taste(rest.slice(1).join(" "), rpc, {
     caller: str("caller"),
     send: str("send"),
-    tastingroom: str("tastingroom"),
+    tastingroom: str("tastingroom") ?? (chainId === ONYX.chainId ? ONYX.tastingroom : undefined),
   })) {
     if (flags.json) {
       process.stdout.write(JSON.stringify(f, jsonReplacer) + "\n");

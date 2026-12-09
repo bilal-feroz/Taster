@@ -33,7 +33,7 @@ export async function GET(req: Request): Promise<Response> {
           caller: q.get("as") || undefined,
           send: q.get("send") || undefined,
           gnoweb,
-          tastingroom: process.env.TASTER_TASTINGROOM || undefined,
+          tastingroom: process.env.TASTER_TASTINGROOM || (chainId === ONYX.chainId ? ONYX.tastingroom : undefined),
         })) {
           ctrl.enqueue(line(f));
         }
