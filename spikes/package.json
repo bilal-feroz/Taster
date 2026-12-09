@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@gnolang/gno-js-client": "^4.1.0",
-    "@gnolang/tm2-js-client": "^4.0.0"
+    "@gnolang/tm2-js-client": "^4.0.0",
+    "tree-sitter-go": "^0.25.0",
+    "web-tree-sitter": "^0.25.10"
   }
 }
