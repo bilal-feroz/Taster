@@ -139,7 +139,7 @@ const bytesOf = (v: bigint | Uint8Array) => (typeof v === "bigint" ? new Uint8Ar
 
 function decodeAny(buf: Uint8Array): AnyMsg {
   let typeUrl = "";
-  let value = new Uint8Array();
+  let value: Uint8Array = new Uint8Array();
   for (const [n, v] of fields(buf)) {
     if (n === 1) typeUrl = str(v);
     if (n === 2) value = bytesOf(v);
