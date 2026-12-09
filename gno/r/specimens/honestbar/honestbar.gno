@@ -11,6 +11,7 @@ import (
 	"gno.land/p/nt/avl/v0"
 	"gno.land/p/taster/menu"
 	"gno.land/r/taster/specimens/pantry"
+	"gno.land/r/taster/tastingroom"
 )
 
 const (
@@ -57,6 +58,9 @@ func Served() int64 { return served }
 
 // Menu returns this realm's declared effects.
 func Menu() string { return barMenu.String() }
+
+// PublishMenu lists this realm's menu in the Tasting Room. Anyone may call it.
+func PublishMenu(cur realm) { tastingroom.Register(cross(cur), Menu()) }
 
 func Render(path string) string {
 	return "# The honest bar\n\n" +

@@ -10,6 +10,7 @@ import (
 	"gno.land/p/nt/urequire/v0"
 	"gno.land/p/taster/menu"
 	"gno.land/r/taster/specimens/pantry"
+	"gno.land/r/taster/tastingroom"
 )
 
 func TestPourTakesExactlyThePrice(cur realm, t *testing.T) {
@@ -57,4 +58,10 @@ func TestRender(t *testing.T) {
 	out := Render("")
 	uassert.True(t, strings.Contains(out, "Specimen for Taster"))
 	uassert.True(t, strings.Contains(out, "| `Pour` | 1 "+pantryPath))
+}
+
+func TestPublishMenu(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(testutils.TestAddress("honestbar-publisher")))
+	PublishMenu(cross(cur))
+	uassert.Equal(t, Menu(), tastingroom.MenuOf("gno.land/r/taster/specimens/honestbar"))
 }
