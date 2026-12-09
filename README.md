@@ -6,8 +6,8 @@
 
 - Live app: _not deployed yet_ · Demo video: _not recorded yet_
 - Deployed on onyx-1 under [`g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k`](https://onyx.testnets.gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/tastingroom): [`p/…/menu`](https://onyx.testnets.gno.land/p/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/menu), [`r/…/tastingroom`](https://onyx.testnets.gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/tastingroom), [`specimens/pantry`](https://onyx.testnets.gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/specimens/pantry), [`backroom`](https://onyx.testnets.gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/specimens/backroom), [`honestbar`](https://onyx.testnets.gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/specimens/honestbar), [`sleight`](https://onyx.testnets.gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/specimens/sleight); all six passed GPAS ([timings](spikes/RESULTS.md#deploy-on-onyx-s1))
-- Tastings: _Sleight of hand_ says Don't sign on the deployed specimen today; _A real Onyx realm_ runs against a token someone else deployed
-- Tests: 35 `gno test` tests across 6 packages, 88 engine tests (including 20 TS–Gno parity cases), 4 MCP tests; all run in CI ([VERIFY.md](VERIFY.md))
+- Tastings, all live on Onyx: _Honest pour_ says Matches the menu (takes 1 TAVERN, as declared); _Sleight of hand_ says Don't sign (takes 25 against a menu of 1, through an undeclared realm); _A real Onyx realm_ says Careful (a token someone else deployed, with no menu)
+- Tests: 35 `gno test` tests across 6 packages, 93 engine tests (including 20 TS–Gno parity cases and both deployed specimens replayed from Onyx), 5 MCP tests; all run in CI ([VERIFY.md](VERIFY.md))
 
 ## What it does
 
