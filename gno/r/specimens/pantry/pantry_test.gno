@@ -8,6 +8,7 @@ import (
 	"gno.land/p/nt/uassert/v0"
 	"gno.land/p/nt/urequire/v0"
 	"gno.land/p/taster/menu"
+	"gno.land/r/taster/tastingroom"
 )
 
 func TestFaucetCapsPerDay(cur realm, t *testing.T) {
@@ -68,4 +69,10 @@ func TestRender(t *testing.T) {
 	uassert.True(t, strings.Contains(home, "Demo token for Taster. No value."))
 	uassert.True(t, strings.Contains(home, "| `Faucet` |"))
 	uassert.Equal(t, "0 TAVERN\n", Render("balance/"+testutils.TestAddress("nobody").String()))
+}
+
+func TestPublishMenu(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(testutils.TestAddress("pantry-publisher")))
+	PublishMenu(cross(cur))
+	uassert.Equal(t, Menu(), tastingroom.MenuOf("gno.land/r/taster/specimens/pantry"))
 }

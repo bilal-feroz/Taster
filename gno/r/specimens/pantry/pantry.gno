@@ -14,6 +14,7 @@ import (
 	"gno.land/p/nt/grc20/v0"
 	"gno.land/p/nt/ufmt/v0"
 	"gno.land/p/taster/menu"
+	"gno.land/r/taster/tastingroom"
 )
 
 const (
@@ -88,12 +89,15 @@ func TransferFrom(cur realm, from, to address, amount int64) {
 	checkErr(teller.TransferFrom(0, cur, from, to, amount))
 }
 
-func BalanceOf(owner address) int64        { return Token.BalanceOf(owner) }
+func BalanceOf(owner address) int64          { return Token.BalanceOf(owner) }
 func Allowance(owner, spender address) int64 { return Token.Allowance(owner, spender) }
 func TotalSupply() int64                     { return Token.TotalSupply() }
 
 // Menu returns this realm's declared effects, for Taster and anyone else.
 func Menu() string { return pantryMenu.String() }
+
+// PublishMenu lists this realm's menu in the Tasting Room. Anyone may call it.
+func PublishMenu(cur realm) { tastingroom.Register(cross(cur), Menu()) }
 
 func Render(path string) string {
 	if strings.HasPrefix(path, "balance/") {
