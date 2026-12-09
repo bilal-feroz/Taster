@@ -80,6 +80,8 @@ if [[ ${TASTER_PREPARE:-0} != 1 ]]; then
   signer=$(key_addr "$KEY")
   [[ $signer == "$ADDR" ]] || {
     echo "key $KEY is ${signer:-not in gnokey list}; it cannot deploy under $ADDR" >&2
+    echo "$GNOKEY list shows (public keys cut):" >&2
+    "$GNOKEY" list 2>&1 | sed -E 's/ pub: .*//' >&2 || true
     exit 2
   }
 fi
