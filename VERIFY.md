@@ -66,9 +66,22 @@ curl -s -X POST https://rpc.onyx.testnets.gno.land:443 -H 'content-type: applica
 
 `Data` decodes to `{"gas": "1000", "price": "1ugnot"}`.
 
+The deployed specimen that hides a realm from its menu:
+
+```sh
+node engine/dist/cli.js taste \
+  'gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/specimens/sleight.Pour()' \
+  --caller g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k
+```
+
+Expect `Don't sign. Pour calls r/…/specimens/backroom, which its menu does not
+list.` The path is traced from the source `vm/qfile` returns for the deployed
+realm. Until the demo caller has run `gno/scripts/demo-setup.sh`, its dry run
+fails on `insufficient balance`; the verdict is Don't sign either way, because
+that rule comes first.
+
 ## Not verifiable yet
 
-- The specimens and the Tasting Room are not deployed, so the Honest pour and
-  Sleight of hand tastings run only in tests (`engine/test/verdict.test.ts`,
-  on the traced repo source with synthetic events).
+- The plate of an honest pour (1 TAVERN, matching the menu) needs the demo
+  caller to hold TAVERN and approve the specimens (`gno/scripts/demo-setup.sh`).
 - The web app is not deployed.
