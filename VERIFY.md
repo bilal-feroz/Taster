@@ -110,4 +110,5 @@ curl -s "https://taster-five.vercel.app/api/taste?in=$IN&as=g10pncvp4zfr9098wtqw
 The last line is the verdict: `Don't sign`. Vercel settings: root directory
 `web`, install `cd .. && npm ci`, build `cd .. && npm run build --workspace
 engine && npm run build --workspace web`, Node 22; `.vercelignore` limits the
-upload to the workspaces.
+upload to the workspaces. The project is connected to this GitHub repository,
+so every push to `main` deploys to production.
