@@ -1,0 +1,15 @@
+{
+  "name": "taster-spikes",
+  "private": true,
+  "type": "module",
+  "description": "Phase 0 spike scripts. Run each with node; results go to RESULTS.md.",
+  "scripts": {
+    "s2": "node s2-read-source.mjs",
+    "s3": "node s3-simulate.mjs",
+    "s6": "node s6-name-check.mjs"
+  },
+  "dependencies": {
+    "@gnolang/gno-js-client": "^4.1.0",
+    "@gnolang/tm2-js-client": "^4.0.0"
+  }
+}
