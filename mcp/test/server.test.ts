@@ -54,6 +54,17 @@ describe("taster MCP server", () => {
     expect((r.structuredContent as { level: string }).level).toBe("fail");
   });
 
+  it("tells an agent not to sign the deployed sleight specimen", async () => {
+    const NS = "g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k";
+    const client = await connect("onyx-sleight-pour");
+    const r = await client.callTool({
+      name: "taste_transaction",
+      arguments: { input: `gno.land/r/${NS}/specimens/sleight.Pour()`, caller: NS },
+    });
+    expect(r.structuredContent).toMatchObject({ level: "stop", title: "Don't sign" });
+    expect((r.content as { text: string }[])[0]!.text).toMatch(/^Don't sign\. Pour takes 25 TAVERN, but its menu allows 1/);
+  });
+
   it("read_menu reports a realm without a menu", async () => {
     const client = await connect("onyx-tavern-transfer");
     const r = await client.callTool({ name: "read_menu", arguments: { realm: TAVERN } });
