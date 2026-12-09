@@ -1,0 +1,13 @@
+{
+  "name": "taster",
+  "private": true,
+  "description": "Taste every Gno transaction before you sign it.",
+  "license": "MIT",
+  "workspaces": ["engine", "mcp", "web"],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "@taster/engine",
+  "version": "0.1.0",
+  "description": "Turns a Gno transaction into a stream of typed findings, each with its proof.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./go.wasm": "./dist/tree-sitter-go.wasm"
+  },
+  "bin": {
+    "taster": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-wasm.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "taste": "node dist/cli.js taste"
+  },
+  "dependencies": {
+    "@noble/hashes": "^1.8.2",
+    "@scure/base": "^1.2.6",
+    "tree-sitter-go": "^0.25.0",
+    "web-tree-sitter": "^0.25.10"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}
