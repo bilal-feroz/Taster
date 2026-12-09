@@ -5,6 +5,8 @@ import { fromB64url } from "@/lib/b64";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+// A tasting takes 2–4 s on onyx-1; the limit leaves room for a slow RPC.
+export const maxDuration = 30;
 
 const MAX_INPUT = 16 * 1024;
 
