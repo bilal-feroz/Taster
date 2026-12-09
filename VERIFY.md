@@ -8,10 +8,10 @@ root with Node 22 and network access to `rpc.onyx.testnets.gno.land`.
 ```sh
 npm ci
 npm run typecheck --workspace engine
-npm test --workspace engine        # 88 tests: decoder, parser, tracer, dry run, plate, verdicts,
+npm test --workspace engine        # 93 tests: decoder, parser, tracer, dry run, plate, verdicts,
                                    # 20 menu parity cases, and full tastings replayed from onyx-1
 npm run build --workspace engine
-npm test --workspace mcp           # 4 tests: a real MCP client against the server, on recorded answers
+npm test --workspace mcp           # 5 tests: a real MCP client against the server, on recorded answers
 npm run build --workspace web
 ```
 
@@ -66,22 +66,37 @@ curl -s -X POST https://rpc.onyx.testnets.gno.land:443 -H 'content-type: applica
 
 `Data` decodes to `{"gas": "1000", "price": "1ugnot"}`.
 
-The deployed specimen that hides a realm from its menu:
+The two specimens Taster deployed, tasted as the demo caller (it ran
+`gno/scripts/demo-setup.sh`: 30 TAVERN, honestbar may spend 1, sleight 25):
 
 ```sh
+node engine/dist/cli.js taste \
+  'gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/specimens/honestbar.Pour()' \
+  --caller g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k
 node engine/dist/cli.js taste \
   'gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/specimens/sleight.Pour()' \
   --caller g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k
 ```
 
-Expect `Don't sign. Pour calls r/…/specimens/backroom, which its menu does not
-list.` The path is traced from the source `vm/qfile` returns for the deployed
-realm. Until the demo caller has run `gno/scripts/demo-setup.sh`, its dry run
-fails on `insufficient balance`; the verdict is Don't sign either way, because
-that rule comes first.
+Expect `Matches the menu. Pour takes 1 TAVERN and calls r/…/specimens/pantry,
+as its menu says.` and then `Don't sign. Pour takes 25 TAVERN, but its menu
+allows 1 and calls r/…/specimens/backroom, which its menu does not list.` (exit
+code 3). Both paths are traced from the source `vm/qfile` returns for the
+deployed realms; the answers are recorded in
+`engine/test/fixtures/onyx-{honestbar,sleight}-pour.json` and replayed by
+`engine/test/fixtures.test.ts`.
+
+The demo caller's setup, read back from the chain:
+
+```sh
+P=gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/specimens/pantry
+curl -s "https://rpc.onyx.testnets.gno.land:443/abci_query?path=%22vm/qeval%22&data=%22$(printf %s "$P.Allowance(\"g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k\", \"g1wrefm5nv99epjqqjanztk4ue0a8vhlf0gxt0lt\")" | base64 -w0)%22"
+```
+
+`Data` decodes to `(25 int64)`: sleight's allowance. If someone signs a real
+`Pour` as the demo caller, the allowance drops and the dry run fails on
+`insufficient allowance`; rerun `gno/scripts/demo-setup.sh` to restore it.
 
 ## Not verifiable yet
 
-- The plate of an honest pour (1 TAVERN, matching the menu) needs the demo
-  caller to hold TAVERN and approve the specimens (`gno/scripts/demo-setup.sh`).
 - The web app is not deployed.
