@@ -7,6 +7,9 @@ export const ONYX = {
   chainId: "onyx-1",
   remote: "https://rpc.onyx.testnets.gno.land:443",
   gnoweb: "https://onyx.testnets.gno.land",
+  /** Taster's own packages, deployed with gno/scripts/deploy.sh on 9 Dec 2026. */
+  namespace: "g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k",
+  tastingroom: "gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/tastingroom",
 } as const;
 
 const enc = new TextEncoder();
