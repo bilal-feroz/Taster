@@ -114,6 +114,12 @@ function decodeEvent(any) {
       if (n === 2) { let k = "", val = ""; for (const [m, w] of fields(v)) { if (m === 1) k = str(w); if (m === 2) val = str(w); } out.attrs[k] = val; }
       if (n === 3) out.pkg_path = str(v);
     }
+  } else if (any.type === "/bank.TransferEvent") {
+    for (const [n, v] of fields(any.value)) {
+      if (n === 1) out.from = str(v);
+      if (n === 2) out.to = str(v);
+      if (n === 3) out.coins = str(v);
+    }
   } else if (any.type === "/tm.StorageDepositEvent" || any.type === "/tm.StorageUnlockEvent") {
     for (const [n, v] of fields(any.value)) {
       if (n === 1) out.bytes_delta = Number(BigInt.asIntN(64, v));
