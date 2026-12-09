@@ -1,0 +1,51 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    name: engine (typecheck, tests, build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck --workspace engine
+      # Replays fixtures recorded on onyx-1 and runs the menu parity cases
+      # read from gno/p/menu/parity_test.gno. No network.
+      - run: npm test --workspace engine
+      - run: npm run build --workspace engine
+
+  gno:
+    name: gno (p/menu, tastingroom, specimens)
+    runs-on: ubuntu-latest
+    env:
+      GNO_VERSION: v1.8.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+          cache: false
+      - name: Build gno ${{ env.GNO_VERSION }}
+        run: |
+          git clone --depth 1 --branch "$GNO_VERSION" https://github.com/gnolang/gno "$RUNNER_TEMP/gno"
+          cd "$RUNNER_TEMP/gno"
+          # Resolve gno.land/p/nt/* from the tag's own examples/ instead of
+          # fetching them from a live chain, so tests are reproducible offline.
+          sed -i 's#conf.Fetcher = rpcpkgfetcher.New(nil)#conf.Fetcher = examplespkgfetcher.New("")#' gnovm/pkg/packages/load.go
+          sed -i 's#"github.com/gnolang/gno/gnovm/pkg/packages/pkgdownload/rpcpkgfetcher"#"github.com/gnolang/gno/gnovm/pkg/packages/pkgdownload/examplespkgfetcher"#' gnovm/pkg/packages/load.go
+          go install ./gnovm/cmd/gno
+          echo "GNOROOT=$RUNNER_TEMP/gno" >> "$GITHUB_ENV"
+      - name: gno test
+        working-directory: gno
+        run: gno test -v ./...
