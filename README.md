@@ -7,7 +7,7 @@
 - Live app: _not deployed yet_ · Demo video: _not recorded yet_
 - Tastings: _Honest pour_ and _Sleight of hand_ need the specimens on Onyx (not deployed yet); _A real Onyx realm_ runs today with the CLI below
 - Deployed packages: _not deployed yet_ (`gno/scripts/deploy.sh` is ready; it needs the project key)
-- Tests: 35 `gno test` tests across 6 packages, 88 engine tests (including 20 TS–Gno parity cases), all run in CI
+- Tests: 35 `gno test` tests across 6 packages, 88 engine tests (including 20 TS–Gno parity cases), 4 MCP tests; all run in CI ([VERIFY.md](VERIFY.md))
 
 ## What it does
 
@@ -53,11 +53,12 @@ One input, one sentence at the top, then the evidence. A tasting has a share lin
 
 - A **source-level** preview that only Gno makes possible.
 - **Menus**: a small open format (`gno.land/p/<ns>/menu`) a realm uses to declare the most each function may take and which realms it calls, so a wallet can check the plate against a promise instead of a reputation.
+- **An MCP tool for agents**: `taste_transaction` returns the verdict and every finding, so an agent can refuse to sign ([mcp/](mcp/README.md)).
 - Two labelled **specimens** on a valueless token: `honestbar` keeps its menu; `sleight` takes 25 TAVERN where its menu says 1 and routes 24 through `backroom`, which `backroom.Return()` gives back.
 
 ## Docs and demo
 
-`BRIEF.md` is the build brief. `spikes/RESULTS.md` is the Phase 0 record. The demo video and `docs/judging.md` come with the deployment.
+[VERIFY.md](VERIFY.md) has a command for every claim here; [docs/judging.md](docs/judging.md) maps claims to evidence. `BRIEF.md` is the build brief and `spikes/RESULTS.md` the Phase 0 record. The demo video comes with the deployment.
 
 ## Known limits
 
@@ -77,6 +78,7 @@ One input, one sentence at the top, then the evidence. A tasting has a share lin
 | `gno/scripts/deploy.sh` | deploys everything under one namespace, in dependency order |
 | `engine/` | the tasting engine and the `taster` CLI |
 | `web/` | the Next.js app |
+| `mcp/` | the MCP server for agents |
 | `spikes/` | Phase 0 scripts and `RESULTS.md` |
 | `docs/` | drafts for Bilal |
 
