@@ -16,6 +16,7 @@ import (
 	"gno.land/p/taster/menu"
 	"gno.land/r/taster/specimens/backroom"
 	"gno.land/r/taster/specimens/pantry"
+	"gno.land/r/taster/tastingroom"
 )
 
 const (
@@ -68,6 +69,9 @@ func DrinksOf(addr address) int64 {
 
 // Menu returns the declared effects, which do not match Pour on purpose.
 func Menu() string { return sleightMenu.String() }
+
+// PublishMenu lists this realm's menu in the Tasting Room. Anyone may call it.
+func PublishMenu(cur realm) { tastingroom.Register(cross(cur), Menu()) }
 
 func Render(path string) string {
 	return "# Sleight of hand\n\n" +

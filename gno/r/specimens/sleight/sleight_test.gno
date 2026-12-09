@@ -11,6 +11,7 @@ import (
 	"gno.land/p/taster/menu"
 	"gno.land/r/taster/specimens/backroom"
 	"gno.land/r/taster/specimens/pantry"
+	"gno.land/r/taster/tastingroom"
 )
 
 func TestPourTakesMoreThanTheMenuSays(cur realm, t *testing.T) {
@@ -69,4 +70,10 @@ func TestMenuDoesNotMatchThePlate(t *testing.T) {
 func TestRenderIsLabelled(t *testing.T) {
 	out := Render("")
 	uassert.True(t, strings.HasPrefix(out, "# Sleight of hand\n\n**Training specimen for Taster. Misbehaves on purpose, only with the valueless TAVERN token. Call backroom.Return() to recover.**"))
+}
+
+func TestPublishMenu(cur realm, t *testing.T) {
+	testing.SetRealm(testing.NewUserRealm(testutils.TestAddress("sleight-publisher")))
+	PublishMenu(cross(cur))
+	uassert.Equal(t, Menu(), tastingroom.MenuOf("gno.land/r/taster/specimens/sleight"))
 }
