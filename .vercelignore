@@ -1,0 +1,23 @@
+# `vercel deploy` uploads only what the web app needs to build: the npm
+# workspaces it installs (engine, mcp, web) and the lockfile. Everything else
+# (the brief's PDF, gno/, spikes/, docs, local env files) stays local.
+/*
+!/package.json
+!/package-lock.json
+!/LICENSE
+!/engine
+!/mcp
+!/web
+
+node_modules
+dist
+.next
+.vercel
+.env
+.env.*
+*.tsbuildinfo
+*.pdf
+engine/test
+mcp/test
+web/AGENTS.md
+web/next-env.d.ts
