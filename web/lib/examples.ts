@@ -1,13 +1,14 @@
 // The three one-click tastings on the landing page.
 //
-// The specimens live under the deployer's namespace, gno.land/r/<g1…>/specimens.
-// Until they are deployed (NEXT_PUBLIC_TASTER_NS unset), their chips are shown
-// disabled rather than pointing at a realm that does not exist.
+// The specimens live under the deployer's namespace, gno.land/r/<g1…>/specimens,
+// deployed to onyx-1 on 9 Dec 2026. NEXT_PUBLIC_TASTER_NS points them at another
+// deployment; set it to an empty string to show their chips disabled.
 import type { TasteQuery } from "./b64";
 
-const NS = process.env.NEXT_PUBLIC_TASTER_NS;
-/** An account that took TAVERN from the pantry and approved the specimens. */
-const DEMO_CALLER = process.env.NEXT_PUBLIC_TASTER_DEMO_CALLER;
+const DEPLOYED = "g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k";
+const NS = process.env.NEXT_PUBLIC_TASTER_NS ?? DEPLOYED;
+/** An account that took TAVERN from the pantry and approved the specimens (gno/scripts/demo-setup.sh). */
+const DEMO_CALLER = process.env.NEXT_PUBLIC_TASTER_DEMO_CALLER ?? NS;
 
 export interface Example {
   id: string;
