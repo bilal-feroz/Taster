@@ -5,8 +5,8 @@
 **Taste every Gno transaction before you sign it.** Taster reads the realm's source from the chain, traces every realm the call crosses, dry-runs it on Onyx without committing, and tells you in one sentence whether what leaves your account matches what the realm promised.
 
 - Live app: _not deployed yet_ · Demo video: _not recorded yet_
-- Tastings: _Honest pour_ and _Sleight of hand_ need the specimens on Onyx (not deployed yet); _A real Onyx realm_ runs today with the CLI below
-- Deployed packages: _not deployed yet_ (`gno/scripts/deploy.sh` is ready; it needs the project key)
+- Deployed on onyx-1 under [`g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k`](https://onyx.testnets.gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/tastingroom): [`p/…/menu`](https://onyx.testnets.gno.land/p/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/menu), [`r/…/tastingroom`](https://onyx.testnets.gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/tastingroom), [`specimens/pantry`](https://onyx.testnets.gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/specimens/pantry), [`backroom`](https://onyx.testnets.gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/specimens/backroom), [`honestbar`](https://onyx.testnets.gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/specimens/honestbar), [`sleight`](https://onyx.testnets.gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/specimens/sleight); all six passed GPAS ([timings](spikes/RESULTS.md#deploy-on-onyx-s1))
+- Tastings: _Sleight of hand_ says Don't sign on the deployed specimen today; _A real Onyx realm_ runs against a token someone else deployed
 - Tests: 35 `gno test` tests across 6 packages, 88 engine tests (including 20 TS–Gno parity cases), 4 MCP tests; all run in CI ([VERIFY.md](VERIFY.md))
 
 ## What it does
