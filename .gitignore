@@ -1,0 +1,34 @@
+# secrets — never commit keys, mnemonics or env files
+.env
+.env.*
+!.env.example
+*.key
+*.mnemonic
+gnokey-home/
+
+# the source PDF of the brief (BRIEF.md is the committed copy)
+*.pdf
+
+# node
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+.turbo/
+coverage/
+
+# go / gno
+/bin/
+*.test
+*.out
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# local scratch
+.scratch/
+*.log
