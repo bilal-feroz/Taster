@@ -1,0 +1,59 @@
+.form {
+  display: grid;
+  gap: var(--s1);
+}
+
+.form textarea {
+  resize: vertical;
+  min-height: 132px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s2);
+  align-items: end;
+  margin-top: var(--s1);
+}
+
+.options > div {
+  display: grid;
+  gap: 4px;
+}
+
+@media (min-width: 640px) {
+  .options {
+    grid-template-columns: 2fr 1fr auto;
+  }
+}
+
+.examples {
+  margin-top: var(--s4);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--rule);
+}
+
+.examples ul {
+  list-style: none;
+  margin: var(--s1) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s1);
+}
+
+.examples li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2);
+}
+
+.examples li > :first-child {
+  min-width: 180px;
+  text-align: left;
+}
+
+.note {
+  color: var(--ink-2);
+  font-size: 13px;
+}
